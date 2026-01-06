@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Consultation History</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+	<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+		    <div class="container">
+		        <a class="navbar-brand fw-bold text-primary" href="#">SmartMedical</a>
+		        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+		            <span class="navbar-toggler-icon"></span>
+		        </button>
+		        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+		            <ul class="navbar-nav">
+		                <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+						<li class="nav-item"><a class="nav-link" href="/userviewdoctors">Book Appointment</a></li>
+						              
+		            </ul>
+		        </div>
+		    </div>
+		</nav>
+<div class="container mt-5">
+    <h2 class="text-center">Consultation History for <span th:text="${patientName}"></span></h2>
+
+    <table class="table table-bordered mt-4">
+        <thead>
+            <tr>
+                <th>Doctor</th>
+                <th>Date</th>
+                <th>Time Slot</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="appt : ${appointments}">
+                <td th:text="${appt.doctor.name}"></td>
+                <td th:text="${appt.appointmentDate}"></td>
+                <td th:text="${appt.timeSlot}"></td>
+                <td th:text="${appt.status}"></td>
+                <td>
+					<a th:href="@{'/cancel/' + ${appt.id} + '?patientName=' + ${patientName}}"
+					   class="btn btn-danger btn-sm">Cancel</a>
+
+                   
+                    
+					<a th:href="@{'/appointment/reschedule/' + ${appt.id}}" class="btn btn-warning btn-sm ms-2">Reschedule</a>
+
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="/" class="btn btn-primary">Back to Home</a>
+</div>
+</body>
+</html>

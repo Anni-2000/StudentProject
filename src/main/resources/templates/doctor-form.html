@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Doctor Form</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+	<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+		    <div class="container">
+		        <a class="navbar-brand fw-bold text-primary" href="#">SmartMedical</a>
+		        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+		            <span class="navbar-toggler-icon"></span>
+		        </button>
+		        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+		            <ul class="navbar-nav">
+		                <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+						<li class="nav-item"><a class="nav-link" href="/userviewdoctors">Book Appointment</a></li>
+						               <li class="nav-item"><a class="nav-link" href="/doctorLogin">Doctors Page</a></li> <!-- Add proper path when ready -->
+		            </ul>
+		        </div>
+		    </div>
+		</nav>
+	
+    <div class="container mt-5">
+		
+        <h1 th:text="${doctor.id == null ? 'Add Doctor' : 'Edit Doctor'}" class="mb-4"></h1>
+		
+        <form th:action="@{/doctors/save}" th:object="${doctor}" method="post">
+            <input type="hidden" th:field="*{id}" />
+            
+            <div class="mb-3">
+                <label for="name" class="form-label">Name:</label>
+                <input type="text" id="name" class="form-control" th:field="*{name}" />
+            </div>
+
+            <div class="mb-3">
+                <label for="specialty" class="form-label">Specialty:</label>
+                <input type="text" id="specialty" class="form-control" th:field="*{specialty}" />
+            </div>
+
+            <div class="mb-3">
+                <label for="contactInformation" class="form-label">Contact:</label>
+                <input type="text" id="contactInformation" class="form-control" th:field="*{contactInformation}" />
+            </div>
+
+            <div class="mb-3">
+                <label for="availabilitySchedule" class="form-label">Availability:</label>
+                <input type="text" id="availabilitySchedule" class="form-control" th:field="*{availabilitySchedule}" />
+            </div>
+
+            <div class="mb-3">
+                <label for="qualifications" class="form-label">Qualifications:</label>
+                <input type="text" id="qualifications" class="form-control" th:field="*{qualifications}" />
+            </div>
+			<div class="mb-3">
+						               <label for="email" class="form-label">Email:</label>
+						               <input type="text" id="email" class="form-control" th:field="*{email}" />
+						           </div>
+			<div class="mb-3">
+			               <label for="password" class="form-label">Password:</label>
+			               <input type="text" id="password" class="form-control" th:field="*{password}" />
+			           </div>
+			
+            <button type="submit" class="btn btn-primary">Save</button>
+        </form>
+        <a th:href="@{/doctors}" class="btn btn-secondary mt-3">Back to list</a>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

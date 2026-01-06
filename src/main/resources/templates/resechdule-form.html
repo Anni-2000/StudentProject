@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Reschedule Appointment</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+	<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+		    <div class="container">
+		        <a class="navbar-brand fw-bold text-primary" href="#">SmartMedical</a>
+		        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+		            <span class="navbar-toggler-icon"></span>
+		        </button>
+		        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+		            <ul class="navbar-nav">
+		                <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+		                <li class="nav-item"><a class="nav-link" href="/userviewdoctors">Book Appointment</a></li>
+		              
+		            </ul>
+		        </div>
+		    </div>
+		</nav>
+<div class="container mt-5">
+    <h2 class="text-center">Reschedule Appointment</h2>
+
+    <form th:action="@{/appointment/reschedule}" method="post" class="mt-4">
+        <input type="hidden" name="id" th:value="${appointment.id}" />
+
+        <div class="mb-3">
+            <label for="newDate" class="form-label">New Date</label>
+            <input type="date" class="form-control" id="newDate" name="newDate" required />
+        </div>
+
+        <div class="mb-3">
+            <label for="newTimeSlot" class="form-label">New Time Slot</label>
+            <select class="form-select" id="newTimeSlot" name="newTimeSlot" required>
+                <option value="">-- Select Time Slot --</option>
+                <option value="10:00 AM - 11:00 AM">10:00 AM - 11:00 AM</option>
+                <option value="11:00 AM - 12:00 PM">11:00 AM - 12:00 PM</option>
+                <option value="2:00 PM - 3:00 PM">2:00 PM - 3:00 PM</option>
+                <option value="3:00 PM - 4:00 PM">3:00 PM - 4:00 PM</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Reschedule</button>
+        <a th:href="@{'/appointment/history?patientName=' + ${appointment.patientName}}" class="btn btn-secondary ms-2">Cancel</a>
+    </form>
+
+    <div th:if="${error}" class="alert alert-danger mt-3" th:text="${error}"></div>
+</div>
+</body>
+</html>
