@@ -1,1 +1,1 @@
-![Alt text for your image](./images/my-screenshot.png)
+![Alt text for your image](demo1.png)
